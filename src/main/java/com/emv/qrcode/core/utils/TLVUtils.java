@@ -105,7 +105,8 @@ public final class TLVUtils {
    */
   public static final String valueOf(final String source, final Integer from) {
     final Integer start = from + ID_WORD_COUNT + VALUE_LENGTH_WORD_COUNT;
-    final Integer end = start + valueOfLength(source, from);
+    final Integer codePointLength = valueOfLength(source, from);
+    final Integer end = source.offsetByCodePoints(start, codePointLength);
     return source.substring(start, end);
   }
 
@@ -119,7 +120,8 @@ public final class TLVUtils {
    */
   public static final String chunk(final String source, final Integer from) {
     final Integer start = from + ID_WORD_COUNT + VALUE_LENGTH_WORD_COUNT;
-    final Integer end = start + valueOfLength(source, from);
+    final Integer codePointLength = valueOfLength(source, from);
+    final Integer end = source.offsetByCodePoints(start, codePointLength);
     return source.substring(from, end);
   }
 

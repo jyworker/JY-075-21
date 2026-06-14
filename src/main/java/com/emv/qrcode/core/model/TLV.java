@@ -44,12 +44,15 @@ public interface TLV<T, V> extends Serializable {
 
   /**
    * Returns the length of the value in this TLV element.
-   * Defaults to the string length of the value if not overridden.
+   * Defaults to the number of Unicode characters (code points) of the value if not overridden.
    *
-   * @return the length of the value, or 0 if value is null
+   * @return the length of the value as Unicode character count, or 0 if value is null
    */
   default Integer getLength() {
-    return Optional.ofNullable(getValue()).map(V::toString).map(String::length).orElse(0);
+    return Optional.ofNullable(getValue())
+        .map(V::toString)
+        .map(str -> str.codePointCount(0, str.length()))
+        .orElse(0);
   }
 
 }

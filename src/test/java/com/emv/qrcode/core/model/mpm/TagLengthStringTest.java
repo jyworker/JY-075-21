@@ -55,4 +55,48 @@ public class TagLengthStringTest {
     assertThat(tagLengthString.toString(), equalTo(StringUtils.EMPTY));
   }
 
+  @Test
+  public void testSuccessToStringWithChineseCharacters() {
+    final TagLengthString tagLengthString = new TagLengthString();
+
+    tagLengthString.setTag("59");
+    tagLengthString.setValue("北京");
+
+    assertThat(tagLengthString.toString(), equalTo("5902北京"));
+    assertThat(tagLengthString.getLength(), equalTo(2));
+  }
+
+  @Test
+  public void testSuccessToStringWithMultipleChineseCharacters() {
+    final TagLengthString tagLengthString = new TagLengthString();
+
+    tagLengthString.setTag("01");
+    tagLengthString.setValue("最佳运输");
+
+    assertThat(tagLengthString.toString(), equalTo("0104最佳运输"));
+    assertThat(tagLengthString.getLength(), equalTo(4));
+  }
+
+  @Test
+  public void testSuccessToStringWithSupplementalCharacters() {
+    final TagLengthString tagLengthString = new TagLengthString();
+
+    tagLengthString.setTag("01");
+    tagLengthString.setValue("😊");
+
+    assertThat(tagLengthString.toString(), equalTo("0101😊"));
+    assertThat(tagLengthString.getLength(), equalTo(1));
+  }
+
+  @Test
+  public void testSuccessToStringWithMixedCharacters() {
+    final TagLengthString tagLengthString = new TagLengthString();
+
+    tagLengthString.setTag("01");
+    tagLengthString.setValue("你好😊World");
+
+    assertThat(tagLengthString.toString(), equalTo("0108你好😊World"));
+    assertThat(tagLengthString.getLength(), equalTo(8));
+  }
+
 }

@@ -47,4 +47,31 @@ public class TLVUtilsTest {
     assertThat(TLVUtils.chunk("01070103100020512345", 11), equalTo("020512345"));
   }
 
+  @Test
+  public void testSuccessValueOfWithChineseCharacters() {
+    assertThat(TLVUtils.valueOf("5902北京"), equalTo("北京"));
+    assertThat(TLVUtils.valueOf("0104最佳运输"), equalTo("最佳运输"));
+  }
+
+  @Test
+  public void testSuccessValueOfWithSupplementalCharacters() {
+    assertThat(TLVUtils.valueOf("0101😊"), equalTo("😊"));
+    assertThat(TLVUtils.valueOf("0108你好😊World"), equalTo("你好😊World"));
+  }
+
+  @Test
+  public void testSuccessChunkWithSupplementalCharacters() {
+    final String tlvString = "0101😊0202ab";
+    assertThat(TLVUtils.chunk(tlvString, 0), equalTo("0101😊"));
+    assertThat(TLVUtils.chunk(tlvString, 6), equalTo("0202ab"));
+  }
+
+  @Test
+  public void testSuccessChunkWithChineseAndSupplementalCharacters() {
+    final String tlvString = "0104最佳运输0201😊0302ab";
+    assertThat(TLVUtils.chunk(tlvString, 0), equalTo("0104最佳运输"));
+    assertThat(TLVUtils.chunk(tlvString, 8), equalTo("0201😊"));
+    assertThat(TLVUtils.chunk(tlvString, 14), equalTo("0302ab"));
+  }
+
 }

@@ -69,7 +69,8 @@ public class PaymentSystemSpecificTemplate implements TLV<String, PaymentSystemS
       return StringUtils.EMPTY;
     }
 
-    return String.format("%s%02d%s", tag, string.length(), string);
+    final int length = string.codePointCount(0, string.length());
+    return String.format("%s%02d%s", tag, length, string);
   }
 
 }

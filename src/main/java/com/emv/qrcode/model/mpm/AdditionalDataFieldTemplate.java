@@ -62,7 +62,8 @@ public class AdditionalDataFieldTemplate implements TLV<String, AdditionalDataFi
       return StringUtils.EMPTY;
     }
 
-    return String.format("%s%02d%s", getTag(), string.length(), string);
+    final int length = string.codePointCount(0, string.length());
+    return String.format("%s%02d%s", getTag(), length, string);
   }
 
 }

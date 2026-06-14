@@ -68,7 +68,8 @@ public class TagLengthString implements TLV<String, String> {
       return StringUtils.EMPTY;
     }
 
-    return String.format("%s%02d%s", tag, value.length(), value);
+    final int length = value.codePointCount(0, value.length());
+    return String.format("%s%02d%s", tag, length, value);
   }
 
 }
